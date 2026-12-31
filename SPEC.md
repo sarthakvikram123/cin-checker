@@ -19,6 +19,19 @@ Other ROCs: PN (Pune), TZ (Coimbatore)
 Older/newer pairs, accept both: OR/OD, UR/UT, TG/TS
 New from 16 Feb 2026 (UNCONFIRMED on MCA): DC, MR, ME, UW, WR
 
+### Full ROC names
+AN Andaman and Nicobar, AP Andhra Pradesh, AR Arunachal Pradesh, AS Assam,
+BR Bihar, CH Chandigarh, CT Chhattisgarh, DL Delhi, GA Goa, GJ Gujarat,
+HP Himachal Pradesh, HR Haryana, JH Jharkhand, JK Jammu and Kashmir,
+KA Karnataka, KL Kerala, LD Lakshadweep, LH Ladakh, MH Maharashtra,
+ML Meghalaya, MN Manipur, MP Madhya Pradesh, MZ Mizoram, NL Nagaland,
+PB Punjab, PY Puducherry, RJ Rajasthan, SK Sikkim, TN Tamil Nadu,
+TR Tripura, UP Uttar Pradesh, WB West Bengal, DN Dadra and Nagar Haveli,
+DD Daman and Diu, PN Maharashtra (Pune), TZ Tamil Nadu (Coimbatore),
+OR/OD Odisha, UR/UT Uttarakhand, TG/TS Telangana, DC Delhi,
+MR Maharashtra (Mumbai-II), ME Maharashtra (Nagpur),
+UW Uttar Pradesh (Noida), WR West Bengal (Kolkata-II).
+
 ## Company types
 PTC private; PLC public; OPC one person; NPL Section 8 not-for-profit;
 GOI central government; SGC state government;
@@ -26,6 +39,14 @@ FTC private subsidiary of a foreign company;
 GAP public, limited by guarantee; GAT private, limited by guarantee;
 ULL public, unlimited liability; ULT private, unlimited liability;
 FLC (meaning UNCONFIRMED: sources disagree)
+
+### Full company type names
+PTC private; PLC public; OPC one person; NPL Section 8 not-for-profit;
+GOI central government; SGC state government;
+FTC private subsidiary of a foreign company;
+GAP public, limited by guarantee; GAT private, limited by guarantee;
+ULL public, unlimited liability; ULT private, unlimited liability;
+FLC meaning unconfirmed.
 
 ## LLPIN
 3 letters, hyphen, 4 digits (AAA-1234). No state or year encoded.
