@@ -25,53 +25,65 @@
   };
 
   function digitFieldError(label, value, startPosition, expectedLength) {
-    const errors = [];
     for (let i = 0; i < value.length; i += 1) {
-      if (value[i] === "O") errors.push(`Position ${startPosition + i}: letter O cannot be used where a digit is required.`);
+      if (!/\d/.test(value[i])) {
+        const reason = value[i] === "O" ? "letter O cannot be used where a digit is required" : `"${value[i]}" is not a digit`;
+        return `${label}: ${reason} at position ${startPosition + i} (value "${value}").`;
+      }
     }
-    if (!new RegExp(`^\\d{${expectedLength}}$`).test(value)) {
-      errors.push(`${label}: "${value}" must contain ${expectedLength} digits.`);
-    }
-    return errors;
+    if (value.length !== expectedLength) return `${label}: "${value}" must contain ${expectedLength} digits.`;
+    return null;
   }
 
   return function parseIdentifier(line) {
     const input = typeof line === "string" ? line.trim().toUpperCase() : "";
-    if (!input) return { valid: false, kind: null, errors: ["Input is required."], fields: null };
+    if (!input) return { valid: false, kind: null, errors: ["Input is required."], fields: null, warnings: [] };
 
     const llpMatch = input.match(/^([A-Z]{3})-(\d{4})$/);
     if (llpMatch) {
       return {
-        valid: true, kind: "LLP", errors: [],
+        valid: true, kind: "LLP", errors: [], warnings: [],
         fields: { identifier: input, prefix: llpMatch[1], registrationNumber: llpMatch[2] }
       };
     }
     const missingHyphen = input.match(/^([A-Z]{3})(\d{4})$/);
     if (missingHyphen) {
-      return { valid: false, kind: "LLP", errors: [`LLPIN is missing the hyphen. Did you mean ${missingHyphen[1]}-${missingHyphen[2]}?`], fields: null };
+      return { valid: false, kind: "LLP", errors: [`LLPIN is missing the hyphen. Did you mean ${missingHyphen[1]}-${missingHyphen[2]}?`], fields: null, warnings: [] };
+    }
+    const malformedLlpin = input.match(/^([A-Z]{3})-(.*)$/);
+    if (malformedLlpin) {
+      return { valid: false, kind: "LLP", errors: [`LLPIN needs 4 digits after the hyphen; found "${malformedLlpin[2]}".`], fields: null, warnings: [] };
     }
 
     const errors = [];
+    const warnings = [];
     if (input.length !== 21) {
       errors.push(`CIN length: "${input}" has ${input.length} characters; expected 21.`);
     } else {
       if (!/^[LU]$/.test(input[0])) errors.push(`Position 1: "${input[0]}" must be L or U.`);
-      errors.push(...digitFieldError("Positions 2-6", input.slice(1, 6), 2, 5));
+      const industryError = digitFieldError("Positions 2-6", input.slice(1, 6), 2, 5);
+      if (industryError) errors.push(industryError);
       const roc = input.slice(6, 8);
       if (!ROC_NAMES[roc]) errors.push(`Positions 7-8: "${roc}" is not a recognised ROC code.`);
       const yearText = input.slice(8, 12);
-      errors.push(...digitFieldError("Positions 9-12", yearText, 9, 4));
-      if (/^\d{4}$/.test(yearText) && Number(yearText) > new Date().getFullYear()) {
-        errors.push(`Positions 9-12: "${yearText}" is a future year.`);
+      const yearError = digitFieldError("Positions 9-12", yearText, 9, 4);
+      if (yearError) {
+        errors.push(yearError);
+      } else if (Number(yearText) < 1850 || Number(yearText) > new Date().getFullYear()) {
+        errors.push(`Positions 9-12: "${yearText}" must be between 1850 and ${new Date().getFullYear()}.`);
       }
       const companyType = input.slice(12, 15);
       if (!COMPANY_TYPE_NAMES[companyType]) errors.push(`Positions 13-15: "${companyType}" is not a recognised company type.`);
-      errors.push(...digitFieldError("Positions 16-21", input.slice(15, 21), 16, 6));
+      const registrationNumber = input.slice(15, 21);
+      const registrationError = digitFieldError("Positions 16-21", registrationNumber, 16, 6);
+      if (registrationError) errors.push(registrationError);
+      if (registrationNumber === "000000") warnings.push("Positions 16-21: registration number is 000000.");
+      if (input[0] === "L" && companyType === "PTC") warnings.push("Position 1 and positions 13-15: listed status with private company type (PTC).");
     }
 
-    if (errors.length) return { valid: false, kind: input.length === 21 ? "CIN" : null, errors, fields: null };
+    if (errors.length) return { valid: false, kind: input.length === 21 ? "CIN" : null, errors, fields: null, warnings };
     return {
-      valid: true, kind: "Company", errors: [],
+      valid: true, kind: "Company", errors: [], warnings,
       fields: {
         identifier: input,
         listingStatus: input[0] === "L" ? "listed" : "unlisted",

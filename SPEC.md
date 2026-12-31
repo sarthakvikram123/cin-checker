@@ -53,8 +53,11 @@ FLC meaning unconfirmed.
 
 ## App decisions (mine, not official rules)
 - Trim spaces and uppercase before checking.
-- Reject years after the current year.
+- Accept incorporation years from 1850 through the current year.
 - Do not validate the industry code against a NIC list.
+- Treat L with PTC and registration number 000000 as warnings, not errors.
+- Do not compare the ROC code with the incorporation year; an office move keeps the old year.
+- Report at most one error per malformed field, including the offending position.
 
 ## Sources
 - https://www.falconebiz.com/blogs/cin-number-meaning-format-and-state-codes-explained.html

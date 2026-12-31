@@ -10,11 +10,14 @@ const cases = [
   ["valid LLP", "abc-1234", true, []],
   ["wrong length", "U12345MH2020PTC12345", false, ['CIN length: "U12345MH2020PTC12345" has 20 characters; expected 21.']],
   ["unknown state code", "U12345ZZ2020PTC123456", false, ['Positions 7-8: "ZZ" is not a recognised ROC code.']],
-  ["future year", `U12345MH${new Date().getFullYear() + 1}PTC123456`, false, [`Positions 9-12: "${new Date().getFullYear() + 1}" is a future year.`]],
+  ["future year", `U12345MH${new Date().getFullYear() + 1}PTC123456`, false, [`Positions 9-12: "${new Date().getFullYear() + 1}" must be between 1850 and ${new Date().getFullYear()}.`]],
   ["unknown company type", "U12345MH2020XYZ123456", false, ['Positions 13-15: "XYZ" is not a recognised company type.']],
   ["missing LLPIN hyphen", "AAA1234", false, ["LLPIN is missing the hyphen. Did you mean AAA-1234?"]],
   ["wrong ROC value is shown", "U12345XX2020PTC123456", false, ['Positions 7-8: "XX" is not a recognised ROC code.']],
-  ["letter O in digit field gives position", "U72900MH2O16PTC281055", false, ["Position 10: letter O cannot be used where a digit is required.", 'Positions 9-12: "2O16" must contain 4 digits.']],
+  ["letter O in digit field gives one positional error", "U72900MH2O16PTC281055", false, ['Positions 9-12: letter O cannot be used where a digit is required at position 10 (value "2O16").']],
+  ["letter A in year gives one positional error", "U72900MH19A3PTC281055", false, ['Positions 9-12: "A" is not a digit at position 11 (value "19A3").']],
+  ["year zero is below minimum", "L17110MH0000PLC019786", false, [`Positions 9-12: "0000" must be between 1850 and ${new Date().getFullYear()}.`]],
+  ["short hyphenated LLPIN explains digit count", "AAA-123", false, ['LLPIN needs 4 digits after the hyphen; found "123".']],
   ["decoded names", "U12345MH2020PTC123456", true, []]
 ];
 
@@ -42,5 +45,13 @@ assert.deepEqual(parseIdentifier("abc-1234").fields, {
   prefix: "ABC",
   registrationNumber: "1234"
 });
+assert.deepEqual(parseIdentifier("L17110MH1973PTC019786").warnings, [
+  "Position 1 and positions 13-15: listed status with private company type (PTC)."
+]);
+assert.deepEqual(parseIdentifier("U17110MH1973PTC000000").warnings, [
+  "Positions 16-21: registration number is 000000."
+]);
+assert.equal(parseIdentifier("U62011UW2016PTC123456").valid, true);
+assert.deepEqual(parseIdentifier("U62011UW2016PTC123456").warnings, []);
 
 console.log(`Passed ${cases.length} parser cases.`);
