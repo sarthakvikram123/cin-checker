@@ -17,11 +17,12 @@
     ME: "Maharashtra (Nagpur)", UW: "Uttar Pradesh (Noida)", WR: "West Bengal (Kolkata-II)"
   };
   const COMPANY_TYPE_NAMES = {
-    PTC: "private", PLC: "public", OPC: "one person", NPL: "Section 8 not-for-profit",
-    GOI: "central government", SGC: "state government",
-    FTC: "private subsidiary of a foreign company", GAP: "public, limited by guarantee",
-    GAT: "private, limited by guarantee", ULL: "public, unlimited liability",
-    ULT: "private, unlimited liability", FLC: "meaning unconfirmed"
+    PTC: "Private limited company", PLC: "Public limited company", OPC: "One person company",
+    NPL: "Section 8 not-for-profit company", GOI: "Central government company",
+    SGC: "State government company", FTC: "Private subsidiary of a foreign company",
+    GAP: "Public company limited by guarantee", GAT: "Private company limited by guarantee",
+    ULL: "Public unlimited company", ULT: "Private unlimited company",
+    FLC: "Unconfirmed company type (FLC)"
   };
 
   function digitFieldError(label, value, startPosition, expectedLength) {
@@ -58,7 +59,11 @@
     const errors = [];
     const warnings = [];
     if (input.length !== 21) {
-      errors.push(`CIN length: "${input}" has ${input.length} characters; expected 21.`);
+      if (/^[LU]/.test(input)) {
+        errors.push(`CIN length: "${input}" has ${input.length} characters; expected 21.`);
+      } else {
+        errors.push(`"${input}" isn't recognised. Expected a CIN (21 characters) or an LLPIN (AAA-1234).`);
+      }
     } else {
       if (!/^[LU]$/.test(input[0])) errors.push(`Position 1: "${input[0]}" must be L or U.`);
       const industryError = digitFieldError("Positions 2-6", input.slice(1, 6), 2, 5);

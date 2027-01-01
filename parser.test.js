@@ -5,6 +5,7 @@ const validCin = `U12345MH2020PTC123456`;
 
 const cases = [
   ["empty input", "", false, ["Input is required."]],
+  ["unrecognised text gives both expected formats", "hello", false, ['"HELLO" isn\'t recognised. Expected a CIN (21 characters) or an LLPIN (AAA-1234).']],
   ["valid company decodes fields", validCin, true, []],
   ["lowercase input is normalized", validCin.toLowerCase(), true, []],
   ["valid LLP", "abc-1234", true, []],
@@ -36,7 +37,7 @@ assert.deepEqual(parseIdentifier(validCin).fields, {
   stateName: "Maharashtra",
   incorporationYear: 2020,
   companyType: "PTC",
-  companyTypeName: "private",
+  companyTypeName: "Private limited company",
   registrationNumber: "123456"
 });
 assert.equal(parseIdentifier("abc-1234").kind, "LLP");
@@ -53,5 +54,6 @@ assert.deepEqual(parseIdentifier("U17110MH1973PTC000000").warnings, [
 ]);
 assert.equal(parseIdentifier("U62011UW2016PTC123456").valid, true);
 assert.deepEqual(parseIdentifier("U62011UW2016PTC123456").warnings, []);
+assert.equal(parseIdentifier("L17110MH1973PLC019786").fields.companyTypeName, "Public limited company");
 
 console.log(`Passed ${cases.length} parser cases.`);

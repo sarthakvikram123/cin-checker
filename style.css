@@ -123,6 +123,20 @@ h2 { margin: 0; font-size: 23px; letter-spacing: -.02em; }
 .page-footer { display: flex; align-items: center; gap: 9px; margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); }
 .page-footer p { margin: 0; font-size: 12px; }
 .info-mark { display: grid; flex: 0 0 18px; width: 18px; height: 18px; place-items: center; border: 1px solid #abb7b1; border-radius: 50%; font: 700 11px Georgia, serif; }
+.result-card { padding-top: 11px; padding-bottom: 11px; }
+.result-topline { align-items: start; }
+.result-main { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; gap: 3px 10px; }
+.result-main > .status { grid-column: 1; grid-row: 1; justify-self: start; }
+.identifier { grid-column: 2; grid-row: 1; margin: 0; color: var(--muted); font-size: 11px; }
+.result-summary { grid-column: 2; margin: 0; color: var(--ink); font-size: 13px; font-weight: 650; overflow-wrap: anywhere; }
+.result-details { grid-column: 2; margin-top: 4px; }
+.details-toggle { width: fit-content; color: var(--green); font-size: 11px; font-weight: 700; cursor: pointer; }
+.details-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px 12px; margin: 9px 0 0; padding: 10px; border-radius: 7px; background: #f6f8f7; }
+.result-filters { display: flex; gap: 7px; margin: 0 0 10px; }
+.filter-button { padding: 6px 12px; border: 1px solid var(--line); border-radius: 20px; color: #53615b; background: white; font: inherit; font-size: 12px; font-weight: 650; cursor: pointer; }
+.filter-button:hover { border-color: #a5cbb5; }
+.filter-button.is-active { border-color: var(--green); color: white; background: var(--green); }
+.filter-button:focus-visible { outline: 3px solid #b6dfca; outline-offset: 2px; }
 [hidden] { display: none !important; }
 
 @media (max-width: 600px) {
@@ -140,5 +154,9 @@ h2 { margin: 0; font-size: 23px; letter-spacing: -.02em; }
   .summary-label { font-size: 11px; }
   .summary-item strong { font-size: 17px; }
   .result-card { padding: 12px; }
-  .details { grid-template-columns: 1fr 1fr; gap: 8px 10px; }
+  .details-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 10px; }
+  .result-main { grid-template-columns: 1fr; gap: 4px; }
+  .result-main > .status, .identifier, .result-summary, .result-details { grid-column: 1; grid-row: auto; }
+  .identifier { font-size: 10px; }
+  .result-summary { font-size: 12px; }
 }
