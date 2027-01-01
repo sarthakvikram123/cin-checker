@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f8">
+  <title>CIN &amp; LLPIN format checker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page-shell">
+    <header class="page-header">
+      <p class="eyebrow">India · company identifiers</p>
+      <h1>CIN &amp; LLPIN checker</h1>
+      <p class="intro">Paste one identifier per line to check its format and see the fields it contains.</p>
+    </header>
+
+    <section class="input-panel" aria-labelledby="input-heading">
+      <label id="input-heading" for="identifiers">Identifiers</label>
+      <textarea id="identifiers" spellcheck="false" autocapitalize="characters" placeholder="L17110MH1973PLC019786&#10;AAA-1234" aria-describedby="input-help"></textarea>
+      <div class="input-footer">
+        <p id="input-help">One CIN or LLPIN on each line. Blank lines are skipped.</p>
+        <div class="actions">
+          <button class="button button-primary" id="check-button" type="button">Check</button>
+          <button class="button button-secondary" id="sample-button" type="button">Try sample</button>
+          <button class="button button-quiet" id="clear-button" type="button">Clear</button>
+        </div>
+      </div>
+    </section>
+
+    <p id="empty-message" class="empty-message" role="status">Paste an identifier above, then select Check.</p>
+
+    <section id="results-section" class="results-section" aria-labelledby="results-heading" hidden>
+      <div class="results-heading-row">
+        <div>
+          <p class="eyebrow">Format check</p>
+          <h2 id="results-heading">Results</h2>
+        </div>
+        <p id="result-count" class="result-count"></p>
+      </div>
+      <div class="summary" aria-label="Summary counts">
+        <div class="summary-item"><span class="summary-label">Valid</span><strong id="valid-count">0</strong></div>
+        <div class="summary-item"><span class="summary-label">Invalid</span><strong id="invalid-count">0</strong></div>
+        <div class="summary-item"><span class="summary-label">Warnings</span><strong id="warning-count">0</strong></div>
+      </div>
+      <ol id="result-list" class="result-list" aria-live="polite"></ol>
+    </section>
+
+    <footer class="page-footer">
+      <span class="info-mark" aria-hidden="true">i</span>
+      <p>This checks format only, not whether the entity exists.</p>
+    </footer>
+  </main>
+  <script src="parser.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
